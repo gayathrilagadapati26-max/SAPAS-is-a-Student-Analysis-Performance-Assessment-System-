@@ -1,0 +1,102 @@
+class Student:
+    def __init__(self, name, marks, attendance, assignments, exams):
+        self.name = name
+        self.marks = marks
+        self.attendance = attendance
+        self.assignments = assignments
+        self.exams = exams
+
+    def total(self):
+        return self.marks + self.assignments + self.exams
+
+    def average(self):
+        return self.total() / 3
+
+    def performance(self):
+        avg = self.average()
+        if avg >= 75:
+            return "Excellent"
+        elif avg >= 50:
+            return "Average"
+        else:
+            return "Poor"
+
+    def report(self):
+        print("\n--- Report ---")
+        print("Name:", self.name)
+        print("Total:", self.total())
+        print("Average:", round(self.average(), 2))
+        print("Attendance:", self.attendance, "%")
+        print("Performance:", self.performance())
+
+
+students = []
+
+
+def safe_input(prompt, default):
+    try:
+        value = input(prompt)
+        if value == "":
+            return default
+        return value
+    except:
+        return default
+
+
+def add_student():
+    name = safe_input("Enter Name: ", "Default")
+
+    marks = float(safe_input("Enter Marks: ", "70"))
+    attendance = float(safe_input("Enter Attendance (%): ", "75"))
+    assignments = float(safe_input("Enter Assignment Marks: ", "65"))
+    exams = float(safe_input("Enter Exam Marks: ", "80"))
+
+    students.append(Student(name, marks, attendance, assignments, exams))
+    print("Student added!")
+
+
+def view_report():
+    if not students:
+        print("No data available.")
+    for s in students:
+        s.report()
+
+
+def predict():
+    for s in students:
+        if s.attendance < 50:
+            print(s.name, ": Risk (Low attendance)")
+        else:
+            print(s.name, ": Good progress")
+
+
+def compare():
+    if len(students) < 2:
+        print("Need at least 2 students")
+        return
+
+    sorted_list = sorted(students, key=lambda x: x.average(), reverse=True)
+    print("\n--- Ranking ---")
+    for i, s in enumerate(sorted_list, 1):
+        print(i, ".", s.name, "-", round(s.average(), 2))
+
+
+# MAIN
+while True:
+    print("\n1.Add  2.View  3.Predict  4.Compare  5.Exit")
+
+    choice = safe_input("Enter choice: ", "5")
+
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        view_report()
+    elif choice == "3":
+        predict()
+    elif choice == "4":
+        compare()
+    elif choice == "5":
+        print("Exit")
+        break
+    else:
+        print("Invalid choice")
